@@ -1,0 +1,41 @@
+# Build output
+dist/
+out/
+
+# Dependencies
+node_modules/
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# esbuild metafile
+*.meta.json
+
+# VSCode extension package
+*.vsix
+
+# macOS
+.DS_Store
+**/.DS_Store
+._*
+
+# npm logs
+npm-debug.log*
+npm-error.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editor directories
+.idea/
+*.swp
+*.swo
+
+# Test coverage
+coverage/
+
+# Swift build artifacts (Phase 4 helper)
+helpers/macos-capture/.build/
+helpers/macos-capture/DerivedData/

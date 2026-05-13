@@ -1,0 +1,84 @@
+{
+  "name": "docked-emulators",
+  "displayName": "Embedded Mobile Emulators",
+  "description": "Embed Android emulators and iOS simulators inside VSCode webview panels.",
+  "version": "0.0.1",
+  "publisher": "docked-emulators",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Debuggers"],
+  "activationEvents": [
+    "onView:dockedEmulators.devices"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dockedEmulators",
+          "title": "Mobile Emulators",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "dockedEmulators": [
+        {
+          "id": "dockedEmulators.devices",
+          "name": "Devices",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dockedEmulators.refreshDevices",
+        "title": "Refresh Devices",
+        "icon": "$(refresh)",
+        "category": "Docked Emulators"
+      },
+      {
+        "command": "dockedEmulators.startDevice",
+        "title": "Start Device",
+        "icon": "$(play)",
+        "category": "Docked Emulators"
+      },
+      {
+        "command": "dockedEmulators.stopDevice",
+        "title": "Stop Device",
+        "icon": "$(primitive-square)",
+        "category": "Docked Emulators"
+      },
+      {
+        "command": "dockedEmulators.dockDevice",
+        "title": "Dock Device",
+        "icon": "$(browser)",
+        "category": "Docked Emulators"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dockedEmulators.refreshDevices",
+          "when": "view == dockedEmulators.devices",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "node esbuild.config.mjs --production",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0"
+  }
+}
